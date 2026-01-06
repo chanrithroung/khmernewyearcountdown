@@ -1,0 +1,291 @@
+:root {
+  --paper: #f9eddc;
+  --ink: #6c4a34;
+  --ink-dark: #4c3424;
+  --frame: #e6c199;
+  --frame-deep: #c78655;
+  --slot: #efd6bb;
+  --slot-edge: #d1a173;
+  --accent: #f4c879;
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  gap: clamp(1.5rem, 4vw, 2.5rem);
+  background:
+    radial-gradient(circle at 50% 15%, rgba(255, 255, 255, 0.75), transparent 45%),
+    url('/background.jpg') center / cover no-repeat;
+  background-color: var(--paper);
+}
+
+.poster {
+  width: min(92vw, 860px);
+  min-height: min(88vh, 900px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: clamp(1rem, 3vw, 2rem);
+  padding-top: clamp(140px, 20vh, 230px);
+  padding-bottom: clamp(120px, 18vh, 200px);
+  text-align: center;
+  color: var(--ink);
+  animation: posterRise 0.9s ease-out both;
+}
+
+.poster__headline {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.poster__khmer {
+  margin: 0;
+  font-family: "Baloo 2", cursive;
+  font-size: clamp(2.4rem, 4.6vw, 3.8rem);
+  color: var(--ink-dark);
+  text-shadow: 0 2px 0 rgba(255, 255, 255, 0.6);
+}
+
+.poster__english {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-weight: 600;
+  font-size: clamp(0.85rem, 1.6vw, 1.1rem);
+  color: #7a5a41;
+}
+
+.countdown__frame {
+  position: relative;
+  padding: clamp(0.9rem, 2.5vw, 1.3rem) clamp(1.4rem, 3.2vw, 1.9rem);
+  background: linear-gradient(180deg, #f8e7d2, #f1d7bb);
+  border: 3px solid var(--frame-deep);
+  border-radius: 26px;
+  box-shadow:
+    0 18px 30px rgba(126, 85, 55, 0.25),
+    inset 0 2px 0 rgba(255, 255, 255, 0.7);
+  display: grid;
+  gap: 0.55rem;
+  max-width: 100%;
+  animation: plaquePop 0.9s ease-out 0.2s both;
+}
+
+.countdown__frame::before,
+.countdown__frame::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 34px;
+  height: 34px;
+  background: linear-gradient(135deg, #f9ddb9, #f0c98f);
+  border: 3px solid var(--frame-deep);
+  border-radius: 8px;
+  transform: translateY(-50%) rotate(45deg);
+  box-shadow: 0 10px 18px rgba(126, 85, 55, 0.18);
+}
+
+.countdown__frame::before {
+  left: -18px;
+}
+
+.countdown__frame::after {
+  right: -18px;
+}
+
+.countdown {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.5rem, 1.6vw, 0.9rem);
+}
+
+.countdown__brand {
+  display: flex;
+  justify-content: center;
+}
+
+.countdown__brand img {
+  width: clamp(56px, 10vw, 84px);
+  height: auto;
+  border-radius: 50%;
+  filter: drop-shadow(0 6px 10px rgba(126, 85, 55, 0.25));
+}
+
+.countdown__slot {
+  width: clamp(56px, 10vw, 90px);
+  aspect-ratio: 1;
+  border-radius: 18px;
+  border: 2px solid var(--slot-edge);
+  background: linear-gradient(180deg, #f3dcc3, var(--slot));
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.7),
+    0 10px 16px rgba(140, 92, 58, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.countdown__value {
+  font-family: "Baloo 2", cursive;
+  font-size: clamp(1.4rem, 3.8vw, 2.2rem);
+  color: var(--ink-dark);
+}
+
+.countdown__labels {
+  display: flex;
+  justify-content: space-between;
+  gap: clamp(0.5rem, 1.6vw, 0.9rem);
+  padding: 0 0.1rem;
+}
+
+.countdown__label {
+  width: clamp(56px, 10vw, 90px);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: clamp(0.75rem, 2vw, 0.95rem);
+  color: #8a6a52;
+}
+
+.countdown__separator {
+  width: clamp(10px, 2vw, 16px);
+  height: clamp(36px, 6vw, 56px);
+  display: grid;
+  align-content: space-between;
+  justify-items: center;
+  padding: 4px 0;
+}
+
+.countdown__separator::before,
+.countdown__separator::after {
+  content: "";
+  width: clamp(6px, 1.1vw, 9px);
+  height: clamp(6px, 1.1vw, 9px);
+  border-radius: 999px;
+  background: #9a6a45;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.status {
+  margin: 0;
+  font-size: clamp(0.9rem, 1.6vw, 1rem);
+  color: #8a6a52;
+}
+
+.poster__date {
+  margin: 0;
+  font-size: clamp(0.9rem, 1.4vw, 1rem);
+  color: #8a6a52;
+}
+
+.poster__gallery {
+  width: min(92vw, 860px);
+  margin-top: clamp(1.2rem, 3vw, 2rem);
+  border-radius: 28px;
+  overflow: hidden;
+  border: 3px solid rgba(199, 134, 85, 0.6);
+  box-shadow: 0 20px 34px rgba(126, 85, 55, 0.2);
+  background: rgba(255, 255, 255, 0.55);
+  animation: floatIn 0.9s ease-out 0.35s both;
+}
+
+.poster__gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@keyframes posterRise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes plaquePop {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes floatIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 700px) {
+  .app {
+    flex-direction: column;
+  }
+
+  .poster {
+    padding-top: clamp(120px, 22vh, 200px);
+    padding-bottom: clamp(100px, 18vh, 180px);
+  }
+
+  .countdown__frame::before,
+  .countdown__frame::after {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+@media (max-width: 480px) {
+  .poster {
+    min-height: 78vh;
+    width: 100%;
+  }
+
+  .countdown__frame {
+    padding: 0.7rem 0.8rem;
+    border-width: 2px;
+  }
+
+  .countdown {
+    gap: 0.4rem;
+  }
+
+  .countdown__slot {
+    width: clamp(52px, 18vw, 72px);
+    border-radius: 14px;
+  }
+
+  .countdown__label {
+    font-size: clamp(0.7rem, 3vw, 0.9rem);
+    letter-spacing: 0.1em;
+  }
+
+  .poster__gallery {
+    border-width: 2px;
+    border-radius: 20px;
+  }
+}
